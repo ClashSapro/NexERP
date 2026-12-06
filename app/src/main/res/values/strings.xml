@@ -1,0 +1,15 @@
+<resources>
+    <string name="app_name">NexERP</string>
+    <string name="tagline">Enterprise Operations &amp; Inventory Suite</string>
+    <string name="sign_in_with_google">Sign in with Google</string>
+    <string name="sync_connected">Cloud Sync Active</string>
+    <string name="sync_offline">Offline Mode • Queued Sync</string>
+    <string name="nav_dashboard">Dashboard</string>
+    <string name="nav_sales">Sales</string>
+    <string name="nav_inventory">Inventory</string>
+    <string name="nav_purchases">Purchases</string>
+    <string name="nav_more">More</string>
+    <string name="export_inventory_csv">Export Inventory CSV</string>
+    <string name="export_report_csv">Export Report CSV</string>
+    <string name="generate_pdf_invoice">Generate Invoice PDF</string>
+</resources>

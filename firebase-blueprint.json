@@ -1,0 +1,355 @@
+{
+  "entities": {
+    "BusinessSettings": {
+      "title": "BusinessSettings",
+      "description": "Tenant business profile, currency, invoice numbering, theme, and active operator role.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "businessName": { "type": "string" },
+        "businessAddress": { "type": "string" },
+        "businessPhone": { "type": "string" },
+        "businessEmail": { "type": "string" },
+        "currencySymbol": { "type": "string" },
+        "invoicePrefix": { "type": "string" },
+        "purchasePrefix": { "type": "string" },
+        "lowStockAlertsEnabled": { "type": "boolean" },
+        "themeMode": { "type": "string", "enum": ["SYSTEM", "LIGHT", "DARK"] },
+        "activeRole": { "type": "string", "enum": ["ADMIN", "MANAGER", "SALES_ASSOCIATE"] },
+        "activeEmployeeId": { "type": "string" },
+        "activeEmployeeName": { "type": "string" },
+        "companyType": { "type": "string", "enum": ["RETAIL", "WHOLESALE", "HYBRID", "STARTUP_NEW"] },
+        "registrationNumber": { "type": "string" },
+        "taxId": { "type": "string" },
+        "websiteUrl": { "type": "string" },
+        "verificationStatus": { "type": "string", "enum": ["UNVERIFIED", "VERIFIED", "NEW_VENTURE_ADVISORY"] },
+        "companySetupCompleted": { "type": "boolean" },
+        "onboardingCompleted": { "type": "boolean" },
+        "startupStage": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp" }
+      },
+      "required": ["userId", "businessName", "currencySymbol", "themeMode", "activeRole", "createdAt", "updatedAt"]
+    },
+    "Category": {
+      "title": "Category",
+      "description": "Product category.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "name", "createdAt", "updatedAt"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Product catalog item with atomic inventory stock and reorder threshold.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "sku": { "type": "string" },
+        "categoryId": { "type": "string" },
+        "categoryName": { "type": "string" },
+        "purchasePrice": { "type": "number" },
+        "sellingPrice": { "type": "number" },
+        "stockQty": { "type": "integer" },
+        "reorderLevel": { "type": "integer" },
+        "unit": { "type": "string" },
+        "lastStockUpdatedAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "name", "categoryId", "categoryName", "purchasePrice", "sellingPrice", "stockQty", "reorderLevel", "createdAt", "updatedAt"]
+    },
+    "Customer": {
+      "title": "Customer",
+      "description": "Customer profile and aggregate spending metrics.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "phone": { "type": "string" },
+        "email": { "type": "string" },
+        "address": { "type": "string" },
+        "totalOrders": { "type": "integer" },
+        "totalSpent": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "name", "phone", "totalOrders", "totalSpent", "createdAt", "updatedAt"]
+    },
+    "Supplier": {
+      "title": "Supplier",
+      "description": "Supplier profile and aggregate procurement totals.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "phone": { "type": "string" },
+        "email": { "type": "string" },
+        "address": { "type": "string" },
+        "totalOrders": { "type": "integer" },
+        "totalSupplied": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "name", "phone", "totalOrders", "totalSupplied", "createdAt", "updatedAt"]
+    },
+    "Employee": {
+      "title": "Employee",
+      "description": "Employee record with role and salary.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "phone": { "type": "string" },
+        "role": { "type": "string", "enum": ["ADMIN", "MANAGER", "SALES_ASSOCIATE"] },
+        "salary": { "type": "number" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "name", "email", "role", "salary", "active", "createdAt", "updatedAt"]
+    },
+    "SalesInvoice": {
+      "title": "SalesInvoice",
+      "description": "POS sales invoice with line items and payment summary.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "invoiceNumber": { "type": "string" },
+        "customerId": { "type": "string" },
+        "customerName": { "type": "string" },
+        "customerPhone": { "type": "string" },
+        "employeeId": { "type": "string" },
+        "employeeName": { "type": "string" },
+        "items": { "type": "array" },
+        "totalAmount": { "type": "number" },
+        "amountPaid": { "type": "number" },
+        "paymentStatus": { "type": "string", "enum": ["PAID", "PENDING", "CANCELLED"] },
+        "paymentMethod": { "type": "string", "enum": ["CASH", "CARD", "UPI", "BANK_TRANSFER"] },
+        "notes": { "type": "string" },
+        "invoiceDate": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "invoiceNumber", "customerId", "customerName", "employeeName", "items", "totalAmount", "amountPaid", "paymentStatus", "paymentMethod", "invoiceDate", "createdAt", "updatedAt"]
+    },
+    "SalesPayment": {
+      "title": "SalesPayment",
+      "description": "Payment record against a sales invoice.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "invoiceId": { "type": "string" },
+        "invoiceNumber": { "type": "string" },
+        "amount": { "type": "number" },
+        "paymentMethod": { "type": "string", "enum": ["CASH", "CARD", "UPI", "BANK_TRANSFER"] },
+        "notes": { "type": "string" },
+        "paidAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "invoiceId", "invoiceNumber", "amount", "paymentMethod", "paidAt", "createdAt"]
+    },
+    "Purchase": {
+      "title": "Purchase",
+      "description": "Supplier purchase order with stock receipt tracking.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "purchaseNumber": { "type": "string" },
+        "supplierId": { "type": "string" },
+        "supplierName": { "type": "string" },
+        "employeeId": { "type": "string" },
+        "employeeName": { "type": "string" },
+        "items": { "type": "array" },
+        "totalCost": { "type": "number" },
+        "amountPaid": { "type": "number" },
+        "status": { "type": "string", "enum": ["PENDING", "COMPLETED", "CANCELLED"] },
+        "paymentStatus": { "type": "string", "enum": ["PAID", "PENDING", "PARTIAL"] },
+        "paymentMethod": { "type": "string", "enum": ["CASH", "CARD", "UPI", "BANK_TRANSFER"] },
+        "stockReceived": { "type": "boolean" },
+        "purchaseDate": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "purchaseNumber", "supplierId", "supplierName", "employeeName", "items", "totalCost", "amountPaid", "status", "paymentStatus", "paymentMethod", "stockReceived", "purchaseDate", "createdAt", "updatedAt"]
+    },
+    "PurchasePayment": {
+      "title": "PurchasePayment",
+      "description": "Payment record against a purchase order.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "purchaseId": { "type": "string" },
+        "purchaseNumber": { "type": "string" },
+        "amount": { "type": "number" },
+        "paymentMethod": { "type": "string", "enum": ["CASH", "CARD", "UPI", "BANK_TRANSFER"] },
+        "notes": { "type": "string" },
+        "paidAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "purchaseId", "purchaseNumber", "amount", "paymentMethod", "paidAt", "createdAt"]
+    },
+    "Expense": {
+      "title": "Expense",
+      "description": "Operational business expense.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "employeeId": { "type": "string" },
+        "employeeName": { "type": "string" },
+        "category": { "type": "string" },
+        "description": { "type": "string" },
+        "amount": { "type": "number" },
+        "paymentMethod": { "type": "string", "enum": ["CASH", "CARD", "UPI", "BANK_TRANSFER"] },
+        "expenseDate": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "employeeName", "category", "description", "amount", "paymentMethod", "expenseDate", "createdAt", "updatedAt"]
+    },
+    "ErpNotification": {
+      "title": "ErpNotification",
+      "description": "In-app operational alert for stock, sales, payments, and purchases.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "type": { "type": "string", "enum": ["LOW_STOCK", "OUT_OF_STOCK", "NEW_SALE", "PENDING_PAYMENT", "PURCHASE_COMPLETED", "SYSTEM"] },
+        "title": { "type": "string" },
+        "message": { "type": "string" },
+        "referenceId": { "type": "string" },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "type", "title", "message", "read", "createdAt"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Immutable financial and inventory audit trail entry.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "actorName": { "type": "string" },
+        "actorRole": { "type": "string" },
+        "action": { "type": "string" },
+        "entityType": { "type": "string" },
+        "entityId": { "type": "string" },
+        "summary": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "actorName", "actorRole", "action", "entityType", "entityId", "summary", "createdAt"]
+    },
+    "StorefrontIntegration": {
+      "title": "StorefrontIntegration",
+      "description": "Connected company website, online storefront, or companion app integration config.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "storeName": { "type": "string" },
+        "platform": { "type": "string", "enum": ["CUSTOM_REST", "SHOPIFY", "WOOCOMMERCE", "FIRESTORE_WEBHOOK"] },
+        "endpointUrl": { "type": "string" },
+        "apiKeyHeader": { "type": "string" },
+        "autoSyncEnabled": { "type": "boolean" },
+        "autoProcessOrders": { "type": "boolean" },
+        "ordersProcessedCount": { "type": "integer" },
+        "lastSyncedAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "storeName", "platform", "autoSyncEnabled", "autoProcessOrders", "ordersProcessedCount", "createdAt", "updatedAt"]
+    },
+    "StorefrontOrder": {
+      "title": "StorefrontOrder",
+      "description": "Online order synced from connected website or companion app for automatic billing and stock deduction.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "externalOrderId": { "type": "string" },
+        "integrationId": { "type": "string" },
+        "storeName": { "type": "string" },
+        "customerName": { "type": "string" },
+        "customerPhone": { "type": "string" },
+        "customerEmail": { "type": "string" },
+        "items": { "type": "array" },
+        "totalAmount": { "type": "number" },
+        "paymentStatus": { "type": "string", "enum": ["PAID", "PENDING"] },
+        "paymentMethod": { "type": "string", "enum": ["CASH", "CARD", "UPI", "BANK_TRANSFER"] },
+        "syncStatus": { "type": "string", "enum": ["PENDING", "PROCESSED", "FAILED"] },
+        "errorMessage": { "type": "string" },
+        "linkedInvoiceId": { "type": "string" },
+        "orderedAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "externalOrderId", "storeName", "customerName", "items", "totalAmount", "paymentStatus", "paymentMethod", "syncStatus", "orderedAt", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/BusinessSettings" },
+      "description": "Business settings document for user tenant."
+    },
+    "/users/{userId}/categories/{categoryId}": {
+      "schema": { "$ref": "#/entities/Category" },
+      "description": "Product categories."
+    },
+    "/users/{userId}/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Products with real-time stock quantities."
+    },
+    "/users/{userId}/customers/{customerId}": {
+      "schema": { "$ref": "#/entities/Customer" },
+      "description": "Customer directory."
+    },
+    "/users/{userId}/suppliers/{supplierId}": {
+      "schema": { "$ref": "#/entities/Supplier" },
+      "description": "Supplier directory."
+    },
+    "/users/{userId}/employees/{employeeId}": {
+      "schema": { "$ref": "#/entities/Employee" },
+      "description": "Employee roster and RBAC roles."
+    },
+    "/users/{userId}/sales_invoices/{invoiceId}": {
+      "schema": { "$ref": "#/entities/SalesInvoice" },
+      "description": "Sales invoices."
+    },
+    "/users/{userId}/sales_payments/{paymentId}": {
+      "schema": { "$ref": "#/entities/SalesPayment" },
+      "description": "Sales payment ledger."
+    },
+    "/users/{userId}/purchases/{purchaseId}": {
+      "schema": { "$ref": "#/entities/Purchase" },
+      "description": "Supplier purchase orders."
+    },
+    "/users/{userId}/purchase_payments/{paymentId}": {
+      "schema": { "$ref": "#/entities/PurchasePayment" },
+      "description": "Purchase payment ledger."
+    },
+    "/users/{userId}/expenses/{expenseId}": {
+      "schema": { "$ref": "#/entities/Expense" },
+      "description": "Business expenses."
+    },
+    "/users/{userId}/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/ErpNotification" },
+      "description": "In-app alert history."
+    },
+    "/users/{userId}/audit_logs/{logId}": {
+      "schema": { "$ref": "#/entities/AuditLog" },
+      "description": "Append-only audit trail."
+    },
+    "/users/{userId}/storefront_integrations/{integrationId}": {
+      "schema": { "$ref": "#/entities/StorefrontIntegration" },
+      "description": "Connected website and app storefront integrations."
+    },
+    "/users/{userId}/storefront_orders/{orderId}": {
+      "schema": { "$ref": "#/entities/StorefrontOrder" },
+      "description": "Synced external orders from website or companion app."
+    }
+  }
+}
